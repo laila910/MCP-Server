@@ -1,0 +1,14 @@
+services:
+  mcp:
+    build: .
+    container_name: general-mcp
+    volumes:
+      - ./:/app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # lets the container reach apps on your PC (like Nawafth on :8080)
+    environment:
+      # One base URL per project. Add more projects here later.
+      NAWAFTH_BASE_URL: "http://host.docker.internal:8080/api"
+      TOMOH_BASE_URL: "http://host.docker.internal:8888/api"
+    restart: unless-stopped                   # starts again automatically when Docker Desktop starts
+    command: sleep infinity
